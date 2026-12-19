@@ -127,5 +127,55 @@ class TestReportShape(unittest.TestCase):
         self.assertFalse(report["ungrounded"])
 
 
+class TestEvaluation(unittest.TestCase):
+    """The eval set is part of the deliverable, so it gets guarded too."""
+
+    def setUp(self):
+        from groundcheck.evaluate import DOCUMENTS, load_labelled, predict
+
+        self.rows = load_labelled()
+        self.gold = [r["gold"] for r in self.rows]
+        self.documents = DOCUMENTS
+        self._predict = predict
+
+    def test_labelled_set_is_well_formed(self):
+        allowed = {SUPPORTED, PARTIAL, NOT_SUPPORTED, CONTRADICTED}
+        self.assertGreaterEqual(len(self.rows), 40)
+        for row in self.rows:
+            self.assertIn(row["gold"], allowed, row["claim"])
+            self.assertIn(row["doc"], self.documents, row["claim"])
+
+    def test_checker_beats_both_baselines(self):
+        """If the number, polarity and mentioned-elsewhere checks do not beat
+        plain word overlap, they are decoration and should be deleted."""
+        from groundcheck.checker import Config
+        from groundcheck.evaluate import accuracy
+
+        ours = accuracy(self.gold, self._predict(self.rows, Config()))
+        overlap_only = accuracy(
+            self.gold,
+            self._predict(
+                self.rows,
+                Config(
+                    use_number_check=False,
+                    use_polarity_check=False,
+                    use_elsewhere_check=False,
+                ),
+            ),
+        )
+        always_supported = accuracy(self.gold, [SUPPORTED] * len(self.rows))
+        self.assertGreater(ours, overlap_only)
+        self.assertGreater(ours, always_supported)
+
+    def test_number_swaps_are_caught_reliably(self):
+        """The one thing this checker is genuinely good at - keep it that way."""
+        from groundcheck.checker import Config
+        from groundcheck.evaluate import accuracy
+
+        rows = [r for r in self.rows if r.get("trap") == "number"]
+        gold = [r["gold"] for r in rows]
+        self.assertEqual(1.0, accuracy(gold, self._predict(rows, Config())))
+
+
 if __name__ == "__main__":
     unittest.main()

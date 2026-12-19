@@ -55,6 +55,12 @@ class Config:
     omission_at: float = 0.50  # salient reference facts covered below this
     #                            are reported as left out
     min_claim_tokens: int = 2  # ignore fragments like "Returns."
+    # Switches for the three checks layered on top of raw word overlap. Turning
+    # all three off gives the overlap-only baseline that eval/ measures against,
+    # so we can see whether they actually earn their place.
+    use_number_check: bool = True
+    use_polarity_check: bool = True
+    use_elsewhere_check: bool = True
 
 
 DEFAULT_CONFIG = Config()
@@ -293,6 +299,11 @@ def _judge(
 
     polarity_flip = is_negative(claim.text) != is_negative(evidence_text)
 
+    if not config.use_number_check:
+        clashes, missing_numbers = [], []
+    if not config.use_polarity_check:
+        polarity_flip = False
+
     if score >= config.contradiction_floor:
         if clashes:
             number, other, unit = clashes[0]
@@ -327,7 +338,7 @@ def _judge(
         for t in set(claim.tokens)
         if t not in evidence_tokens and t in all_reference_tokens
     )
-    if score >= config.supported_at and elsewhere:
+    if config.use_elsewhere_check and score >= config.supported_at and elsewhere:
         return (
             PARTIAL,
             "the cited text never mentions "

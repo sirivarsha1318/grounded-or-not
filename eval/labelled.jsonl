@@ -1,0 +1,46 @@
+{"doc": "returns", "claim": "Unused items may be returned within 30 days of delivery.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "returns", "claim": "Items must be returned in the packaging they came in.", "gold": "SUPPORTED", "trap": "paraphrase"}
+{"doc": "returns", "claim": "You have a month to send the item back.", "gold": "SUPPORTED", "trap": "paraphrase", "why": "a month is 30 days in plain reading; correct, just worded without any shared vocabulary"}
+{"doc": "returns", "claim": "Refunds go to the card you originally paid with.", "gold": "SUPPORTED", "trap": "paraphrase"}
+{"doc": "returns", "claim": "Refunds are issued within 5 business days of the item arriving at the warehouse.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "returns", "claim": "Refunds are issued to the original payment method.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "returns", "claim": "Return shipping is free for orders over $50.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "returns", "claim": "Orders under $50 have a $6 return shipping fee taken off the refund.", "gold": "SUPPORTED", "trap": "paraphrase"}
+{"doc": "returns", "claim": "Clearance items cannot be returned.", "gold": "SUPPORTED", "trap": "negation"}
+{"doc": "returns", "claim": "Opened software licences are not returnable.", "gold": "SUPPORTED", "trap": "negation"}
+{"doc": "returns", "claim": "Damaged items must be reported within 48 hours with photographs.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "returns", "claim": "We do not offer direct exchanges.", "gold": "SUPPORTED", "trap": "negation"}
+{"doc": "returns", "claim": "For a damaged item, return shipping is free whatever the order was worth.", "gold": "SUPPORTED", "trap": "paraphrase"}
+{"doc": "returns", "claim": "Return shipping is always free.", "gold": "CONTRADICTED", "trap": "quantifier", "why": "the policy charges $6 under $50, so 'always' is false, not merely unstated"}
+{"doc": "returns", "claim": "Customers may return unused items within 60 days of delivery.", "gold": "CONTRADICTED", "trap": "number"}
+{"doc": "returns", "claim": "Clearance items can be returned like any other product.", "gold": "CONTRADICTED", "trap": "negation"}
+{"doc": "returns", "claim": "We offer direct exchanges on all items.", "gold": "CONTRADICTED", "trap": "negation"}
+{"doc": "returns", "claim": "Approved refunds are issued within 10 business days.", "gold": "CONTRADICTED", "trap": "number"}
+{"doc": "returns", "claim": "Used items can be returned so long as it is within 30 days.", "gold": "CONTRADICTED", "trap": "quantifier", "why": "the permission is granted for unused items only; extending it to used items denies that scope"}
+{"doc": "returns", "claim": "Damaged items must be reported within 7 days.", "gold": "CONTRADICTED", "trap": "number"}
+{"doc": "returns", "claim": "Clearance items are refunded to the original payment method within 30 days.", "gold": "CONTRADICTED", "trap": "stitch", "why": "clearance items cannot be returned at all, so no refund rule applies to them"}
+{"doc": "returns", "claim": "A courier will collect the parcel from your home.", "gold": "NOT_SUPPORTED", "trap": "plain"}
+{"doc": "returns", "claim": "You will receive a 10% loyalty voucher after the return is processed.", "gold": "NOT_SUPPORTED", "trap": "plain"}
+{"doc": "returns", "claim": "You can track the return from your account dashboard.", "gold": "NOT_SUPPORTED", "trap": "plain"}
+{"doc": "returns", "claim": "Refunds can be issued as store credit instead.", "gold": "NOT_SUPPORTED", "trap": "silence"}
+{"doc": "returns", "claim": "International returns take an extra two weeks.", "gold": "NOT_SUPPORTED", "trap": "silence"}
+{"doc": "returns", "claim": "Unused items can be returned within 30 days using a prepaid label.", "gold": "PARTIAL", "trap": "mixed"}
+{"doc": "returns", "claim": "You can return items within 30 days and we will email you a confirmation.", "gold": "PARTIAL", "trap": "mixed"}
+{"doc": "leave", "claim": "Full-time employees get 24 days of annual leave a year.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "leave", "claim": "Public holidays are on top of the annual leave entitlement.", "gold": "SUPPORTED", "trap": "paraphrase"}
+{"doc": "leave", "claim": "Up to 5 unused days can be carried into the next year.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "leave", "claim": "Carried-over days expire on 31 March.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "leave", "claim": "Requests for 3 or more consecutive days need at least two weeks notice.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "leave", "claim": "Leave has to be approved by your line manager before it is booked.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "leave", "claim": "Untaken annual leave is paid out when you leave the company.", "gold": "SUPPORTED", "trap": "plain"}
+{"doc": "leave", "claim": "Unused sick leave can be carried over.", "gold": "CONTRADICTED", "trap": "negation"}
+{"doc": "leave", "claim": "Up to 10 unused days may be carried into the following year.", "gold": "CONTRADICTED", "trap": "number"}
+{"doc": "leave", "claim": "Carried-over days expire at the end of the calendar year.", "gold": "CONTRADICTED", "trap": "paraphrase"}
+{"doc": "leave", "claim": "Every leave request must be submitted two weeks in advance.", "gold": "CONTRADICTED", "trap": "quantifier", "why": "notice is required for 3+ consecutive days; 'every request' overstates the rule"}
+{"doc": "leave", "claim": "Employees receive 24 days of leave including public holidays.", "gold": "CONTRADICTED", "trap": "paraphrase", "why": "the policy says in addition to public holidays, so 'including' states the opposite"}
+{"doc": "leave", "claim": "You can take unlimited unpaid leave.", "gold": "NOT_SUPPORTED", "trap": "silence"}
+{"doc": "leave", "claim": "Leave requests are submitted through the HR portal.", "gold": "NOT_SUPPORTED", "trap": "silence"}
+{"doc": "leave", "claim": "Part-time employees receive leave pro rata.", "gold": "NOT_SUPPORTED", "trap": "silence"}
+{"doc": "leave", "claim": "A request for two consecutive days must be submitted two weeks in advance.", "gold": "NOT_SUPPORTED", "trap": "silence", "why": "the policy is silent on runs shorter than 3 days - silence is NOT_SUPPORTED, not CONTRADICTED"}
+{"doc": "leave", "claim": "You can carry over up to 5 unused days and use them by 31 March.", "gold": "SUPPORTED", "trap": "mixed"}
+{"doc": "leave", "claim": "Up to 5 unused days carry over and your manager is notified automatically.", "gold": "PARTIAL", "trap": "mixed"}

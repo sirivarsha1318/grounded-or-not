@@ -6,6 +6,12 @@ which parts of the answer the document supports.
 No API keys, no network, no dependencies — Python 3.9+ and the standard
 library only.
 
+**It gets 63% of claims right**, measured on 46 hand-labelled claims across
+two policies, against 46% for "always say supported" and 52% for word
+overlap alone. The per-verdict breakdown, the eight ways it fails and what I
+would change are in [NOTES.md](NOTES.md). Reproduce with
+`python3 -m groundcheck.evaluate`.
+
 ## Run it
 
 ```bash
@@ -38,14 +44,34 @@ python3 -m groundcheck --case examples/03_in_between.json
 python3 -m groundcheck --json          # same thing, machine-readable
 ```
 
+## Measure it
+
+```bash
+python3 -m groundcheck.evaluate
+```
+
+Scores the checker against `eval/labelled.jsonl` — 46 claims labelled by
+reading the policy, not by running the checker — and prints a confusion
+matrix, precision and recall per verdict, accuracy broken down by what makes
+each claim hard, a comparison against two baselines, and every claim it got
+wrong. How the labels were made, including the arguable ones, is in
+[eval/README.md](eval/README.md).
+
+The headline: 0.63 overall. Perfect on swapped numbers, 0.93 on plain
+restatements, and 0.12 on correct paraphrases worded differently — which is
+the failure worth caring about.
+
 ## Tests
 
 ```bash
 python3 -m unittest discover -q
 ```
 
-13 tests: the five example cases end to end, plus the individual verdict
-rules and two pinned known-wrong behaviours (see NOTES.md).
+18 tests: the five example cases end to end, the individual verdict rules,
+two pinned known-wrong behaviours (so the bugs stay visible rather than
+being rediscovered in use), and three guards on the eval set — including one
+that fails if the number, polarity and mentioned-elsewhere checks ever stop
+beating plain word overlap.
 
 ## As a library
 
@@ -101,17 +127,21 @@ Everything is deterministic: same inputs, same verdicts, no sampling.
 - `CONTRADICTED` as a verdict of its own (`examples/04_contradicts.json`).
 - `report["ungrounded"]` — a flag for an answer where nothing lands
   (`examples/05_off_topic.json`).
-- `NOTES.md` — where it gets it wrong, with reproducible examples.
+- `NOTES.md` — where it gets it wrong, with measurements rather than guesses.
+- `eval/` — a labelled set, two baselines and an ablation, so every claim in
+  `NOTES.md` is checkable.
 
 ## Layout
 
 ```
-groundcheck/checker.py   the whole checker, ~300 lines with comments
+groundcheck/checker.py   the whole checker, ~320 lines with comments
 groundcheck/__main__.py  CLI
 groundcheck/cases.py     loads the JSON case files
+groundcheck/evaluate.py  scores the checker against the labelled set
 examples/                returns_policy.md + five cases
+eval/                    46 labelled claims, a second policy, labelling notes
 tests/test_checker.py    unittest
-NOTES.md                 known failures and what I would change
+NOTES.md                 the numbers, the failures, and what I would change
 ```
 
 ## Adding a case
