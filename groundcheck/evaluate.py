@@ -160,5 +160,19 @@ def report(path: Path | None = None) -> float:
     return overall
 
 
+def _main() -> int:
+    # Without this, piping into `head` or `less` and quitting early prints a
+    # BrokenPipeError traceback over the output you were reading.
+    import os
+    import sys
+
+    try:
+        report()
+        sys.stdout.flush()
+    except BrokenPipeError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    return 0
+
+
 if __name__ == "__main__":
-    report()
+    raise SystemExit(_main())
