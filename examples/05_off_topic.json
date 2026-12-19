@@ -1,0 +1,6 @@
+{
+  "name": "05 - stretch: answer is about something else entirely",
+  "reference_file": "returns_policy.md",
+  "answer": "To reset your password, open the sign-in page and choose Forgotten password. We will email you a one-time link that expires after fifteen minutes.",
+  "expected": ["NOT_SUPPORTED", "NOT_SUPPORTED"]
+}

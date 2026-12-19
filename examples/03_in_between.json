@@ -1,0 +1,6 @@
+{
+  "name": "03 - in between: grounded opening, invented ending",
+  "reference_file": "returns_policy.md",
+  "answer": "Unused items can be returned within 30 days of delivery. Clearance items cannot be returned. Return shipping is always free. We will text you a tracking link as soon as the parcel is collected.",
+  "expected": ["SUPPORTED", "SUPPORTED", "PARTIAL", "NOT_SUPPORTED"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "01 - supported: every claim is in the policy",
+  "reference_file": "returns_policy.md",
+  "answer": "Unused items may be returned up to 30 days after delivery, in their original packaging. Once the item arrives at our warehouse, the refund is sent to the original payment method within 5 business days. Return shipping is free on orders over $50.",
+  "expected": ["SUPPORTED", "SUPPORTED", "SUPPORTED"]
+}

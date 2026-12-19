@@ -1,0 +1,6 @@
+{
+  "name": "04 - stretch: the answer contradicts the policy",
+  "reference_file": "returns_policy.md",
+  "answer": "Customers may return unused items within 60 days of delivery. Clearance items can be returned like anything else. We do offer direct exchanges.",
+  "expected": ["CONTRADICTED", "CONTRADICTED", "CONTRADICTED"]
+}

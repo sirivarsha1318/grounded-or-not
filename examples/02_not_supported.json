@@ -1,0 +1,6 @@
+{
+  "name": "02 - not supported: plausible-sounding invention",
+  "reference_file": "returns_policy.md",
+  "answer": "A courier will collect the parcel from your home at a time you choose. You will also get a 10% loyalty voucher once we have processed the return. A dedicated account manager will call you to confirm.",
+  "expected": ["NOT_SUPPORTED", "NOT_SUPPORTED", "NOT_SUPPORTED"]
+}
